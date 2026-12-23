@@ -13,7 +13,7 @@ dist-ssr
 *.local
 
 # Agent tooling (local only, not part of the project)
-CLAUDE.md
+AGENTS.md
 AGENTS.md
 .claude
 .scratch
