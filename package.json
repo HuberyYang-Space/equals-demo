@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite --open",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-pwa.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -43,6 +43,7 @@
     "eslint-plugin-format": "^2.0.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.2.0",
+    "sharp": "0.35.6",
     "typescript": "^6.0.3",
     "unocss": "^66.7.5",
     "unplugin-auto-import": "^21.0.0",
