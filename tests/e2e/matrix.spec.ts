@@ -113,27 +113,29 @@ test('切换全屏每一帧的格子等宽高，连续开合后回到原位', as
   await page.goto('/')
   await page.locator('.cell.selected').waitFor()
   const frames = await page.evaluate(async () => {
-    const grid = document.querySelector('.cell.selected')!
+    const cell = document.querySelector('.cell.selected')!
+    const grid = cell.closest('.matrix')!
     const toggle = document.querySelector<HTMLButtonElement>('#expand')!
+    const initial = cell.getBoundingClientRect()
     const boxes = []
     for (let n = 0; n < 2; n++) {
       toggle.click()
-      const start = performance.now()
+      // 首帧可能延迟，逐帧采样到矩阵实际结束变换，避免把中间帧当作落点。
       do {
         await new Promise(requestAnimationFrame)
-        const { width, height, x, y } = grid.getBoundingClientRect()
+        const { width, height, x, y } = cell.getBoundingClientRect()
         boxes.push({ width, height, x, y })
-      } while (performance.now() - start < 420)
+      } while (grid.getAnimations().length > 0)
     }
-    return boxes
+    return { boxes, initial: { x: initial.x, y: initial.y } }
   })
-  expect(frames.length).toBeGreaterThan(6)
-  for (const f of frames) {
+  expect(frames.boxes.length).toBeGreaterThan(6)
+  for (const f of frames.boxes) {
     expect(Math.abs(f.width - f.height)).toBeLessThan(0.1)
     expect(f.x).toBeGreaterThan(0)
     expect(f.y).toBeGreaterThan(0)
   }
-  expect(frames.at(-1)?.width).toBe(37)
+  expect(frames.boxes.at(-1)).toMatchObject({ ...frames.initial, width: 37, height: 37 })
 })
 test('带入实验再返回仍选中原比较，仅会话内保留', async ({ page }) => {
   await page.goto('/')
