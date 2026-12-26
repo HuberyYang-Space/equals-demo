@@ -52,7 +52,9 @@ assert.equal(images.length, 40)
 const profiles = new Set()
 for (const link of images) {
   const media = attr(link, 'media')
-  const match = media.match(/device-width: (\d+)px.*device-height: (\d+)px.*device-pixel-ratio: (\d).*orientation: (portrait|landscape)/)
+  const match = media.match(
+    /device-width: (\d+)px.*device-height: (\d+)px.*device-pixel-ratio: (\d).*orientation: (portrait|landscape)/,
+  )
   assert.ok(match, media)
   const [, w, h, dpr, direction] = match
   profiles.add(`${w}-${h}-${dpr}`)
@@ -64,3 +66,13 @@ for (const link of images) {
 assert.equal(profiles.size, 20)
 assert.equal(new Set(images.map(link => attr(link, 'media'))).size, 40)
 assert.equal(new Set(images.map(link => attr(link, 'href'))).size, 40)
+
+checkPng(new URL('social.png', root), 1200, 630)
+const worker = readFileSync(new URL('sw.js', root), 'utf8')
+for (const file of [
+  'index.html',
+  'logo.svg',
+  ...links.filter(tag => tag.includes('rel="manifest"')).map(tag => attr(tag, 'href').slice(1)),
+]) {
+  assert.ok(worker.includes(file), `缺少预缓存资源 ${file}`)
+}

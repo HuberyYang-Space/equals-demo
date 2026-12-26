@@ -1,24 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="JS 判等" />
     <meta name="theme-color" content="#7EA6FA" />
-    <title>js equals demo</title>
+    <title>JS 判等 · JavaScript 判等矩阵与类型转换实验</title>
+    <meta
+      name="description"
+      content="用交互矩阵对照 ==、===、Object.is 和 SameValueZero，逐步查看 JavaScript 隐式类型转换、对象引用与特殊值。支持自定义实验、经典案例和离线查询。"
+    />
+    <meta name="author" content="Hubery Yang" />
+    <link rel="author" href="https://vue3.huberyyang.site/" />
+    <link rel="canonical" href="https://jsequals.huberyyang.site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="JS 判等" />
+    <meta property="og:title" content="JS 判等 · JavaScript 判等矩阵与类型转换实验" />
+    <meta property="og:description" content="点选两个值，对照四种判等规则，跟着每一步类型转换理解结果。" />
+    <meta property="og:url" content="https://jsequals.huberyyang.site/" />
+    <meta property="og:image" content="https://jsequals.huberyyang.site/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="金眼猫 JS 判等矩阵，空数组与 false 仅宽松相等" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="dark:text-white dark:bg-hex-121212">
+  <body>
     <div id="app"></div>
     <noscript>
-      <div>Please enable JavaScript to use this application.</div>
+      <div>JS 判等提供判等矩阵、类型转换实验与经典案例。请启用 JavaScript 使用交互功能。</div>
     </noscript>
     <script>
       ;(function () {
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        const setting = localStorage.getItem('color-schema') || 'auto'
+        let setting
+        try {
+          setting = localStorage.getItem('vueuse-color-scheme')
+        } catch {}
         if (setting === 'dark' || (prefersDark && setting !== 'light'))
           document.documentElement.classList.toggle('dark', true)
       })()

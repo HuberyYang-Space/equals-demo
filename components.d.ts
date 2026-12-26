@@ -11,8 +11,21 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    TheFooter: typeof import('./src/components/TheFooter.vue')['default']
-    ValueBlock: typeof import('./src/components/ValueBlock.vue')['default']
-    ValueTable: typeof import('./src/components/ValueTable.vue')['default']
+    AppUpdate: typeof import('./src/components/AppUpdate.vue')['default']
+    BaseDialog: typeof import('./src/components/base/BaseDialog.vue')['default']
+    BaseIcon: typeof import('./src/components/base/BaseIcon.vue')['default']
+    CaseCard: typeof import('./src/components/business/CaseCard.vue')['default']
+    CasePreview: typeof import('./src/components/business/CasePreview.vue')['default']
+    CopyButton: typeof import('./src/components/business/CopyButton.vue')['default']
+    EqualityExplanation: typeof import('./src/components/business/EqualityExplanation.vue')['default']
+    LabCat: typeof import('./src/components/business/LabCat.vue')['default']
+    ReadingCat: typeof import('./src/components/business/ReadingCat.vue')['default']
+    ResultFact: typeof import('./src/components/business/ResultFact.vue')['default']
+    ResultMark: typeof import('./src/components/business/ResultMark.vue')['default']
+    RouterLink: typeof import('vue-router')['RouterLink']
+    RouterView: typeof import('vue-router')['RouterView']
+    RuleResults: typeof import('./src/components/business/RuleResults.vue')['default']
+    ShareButton: typeof import('./src/components/business/ShareButton.vue')['default']
+    TruthBadge: typeof import('./src/components/business/TruthBadge.vue')['default']
   }
 }

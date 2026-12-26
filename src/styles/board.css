@@ -1,0 +1,410 @@
+/* 把盘面和底纸分层，切换视图时只对方格做等比变换。 */
+.map.card {
+  isolation: isolate;
+  box-shadow: none;
+  background: none;
+  border-color: transparent;
+}
+.backing {
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+  border: 2px solid var(--stroke);
+  border-radius: inherit;
+  box-shadow: var(--shadow);
+  background: var(--paper);
+}
+.wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 3% 30%, var(--washB), transparent 48%),
+    radial-gradient(ellipse at 98% 86%, var(--washA), transparent 43%),
+    radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 0.75px, transparent 0.9px) 0 0 / 16px 16px;
+  opacity: 0.42;
+}
+:root {
+  --washA: #ffdc6959;
+  --washB: #7bd7fb59;
+  --edge: #343641;
+  --rail: #f3e5bb;
+  --plate: #fffdf7;
+  --brick: #f8f4e9;
+  --bolt: #fff8df;
+  --floor: #c9b98c;
+  --hot: #ffc32666;
+  --ice: #55caff55;
+}
+.dark {
+  --washA: #ffc42e20;
+  --washB: #38b7ff24;
+  --edge: #10121b;
+  --rail: #545764;
+  --plate: #292b35;
+  --brick: #303440;
+  --bolt: #ffdb7e;
+  --floor: #161721;
+  --hot: #ffa81859;
+  --ice: #19acff55;
+}
+.solo .wash {
+  opacity: 1;
+}
+.orbitArt {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--sub);
+}
+.solo .board.scenery:not(.big) .orbitArt {
+  display: block;
+}
+.orbitArt > svg {
+  position: absolute;
+  width: var(--art);
+  height: auto;
+  overflow: visible;
+}
+.planet {
+  left: calc((var(--wing) - var(--art)) / 2);
+  top: 10%;
+}
+.traveller {
+  right: calc((var(--wing) - var(--art)) / 2);
+  bottom: 9%;
+}
+.stackArt .planet {
+  top: calc((var(--wing) - var(--art)) / 2);
+  left: 12%;
+}
+.stackArt .traveller {
+  right: 10%;
+  bottom: calc((var(--wing) - var(--art)) / 2);
+}
+.orbitArt .eyes {
+  transition: transform 0.22s var(--ease);
+}
+.orbitArt .gleam {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sparkle .gleam {
+  animation: shine 0.56s var(--ease);
+}
+@keyframes shine {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scale(1.58) rotate(22deg);
+  }
+}
+.map .corner {
+  background: transparent;
+}
+.board.big .corner {
+  background: var(--paper);
+}
+.map .toolbar,
+.map .legend,
+.focusBar {
+  position: relative;
+}
+.map .board {
+  z-index: 1;
+}
+.map .matrix {
+  --rim: 6px;
+}
+.map .board.dense .matrix {
+  --rim: 3px;
+}
+.map .plane {
+  background-color: var(--plate);
+}
+.map .board:not(.dense) .plane {
+  background: conic-gradient(from 90deg, var(--brick) 0 25%, var(--plate) 0 50%, var(--brick) 0 75%, var(--plate) 0) 0
+    0 / calc(8 * var(--unit)) calc(8 * var(--unit));
+}
+.map .board .plane:after {
+  inset: calc(-1 * var(--rim));
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 3px var(--rail),
+    inset 0 0 0 4px var(--guide),
+    0 3px 0 -1px var(--floor),
+    0 4px 0 var(--edge),
+    0 9px 14px -7px #46331b45;
+}
+.map .board.dense .plane:after {
+  border-width: 1px;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px var(--rail),
+    inset 0 0 0 2px var(--guide),
+    0 2px 0 var(--edge);
+}
+.board:not(.dense):not(.big) .axisY {
+  padding-right: 19px;
+}
+.board:not(.dense):not(.big) .col span {
+  bottom: 16px;
+}
+.board.dense:not(.big) .axisY {
+  padding-right: 7px;
+}
+.board.dense .col span {
+  bottom: 9px;
+}
+.board:not(.big) .axisY.lit span {
+  margin-right: -4px;
+}
+.board.dense:not(.big) .axisY.lit span {
+  margin-right: -2px;
+}
+.map .board:not(.dense) .cell.groupX.groupY:after {
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--grid-frame);
+}
+.map .board .plane:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 14px #36260b0e;
+  pointer-events: none;
+}
+.rails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.rails b {
+  position: absolute;
+  background: var(--bolt);
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--edge);
+  border-radius: 50%;
+}
+.rails b:nth-child(1) {
+  left: -5px;
+  top: -5px;
+}
+.rails b:nth-child(2) {
+  right: -5px;
+  top: -5px;
+}
+.rails b:nth-child(3) {
+  left: -5px;
+  bottom: -5px;
+}
+.rails b:nth-child(4) {
+  right: -5px;
+  bottom: -5px;
+}
+.board.dense .rails {
+  display: none;
+}
+.lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--unit);
+  height: var(--unit);
+  opacity: 0;
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+.halo:before,
+.halo:after {
+  position: absolute;
+  content: '';
+  inset: -280%;
+}
+.halo:before {
+  background:
+    radial-gradient(circle at 58% 42%, var(--ice), transparent 58%),
+    radial-gradient(circle at 39% 59%, var(--hot), transparent 54%);
+}
+.halo:after {
+  background: radial-gradient(circle, transparent 47%, var(--paper) 49%, var(--sky) 51%, transparent 54%);
+  opacity: 0;
+}
+.showAim .halo {
+  opacity: 1;
+}
+.parked .halo {
+  opacity: 0.7;
+}
+.flash .halo:after {
+  animation: ripple 0.5s ease-out;
+}
+@keyframes ripple {
+  0% {
+    opacity: 0.88;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+.board .bandX,
+.board .bandY {
+  border-color: transparent;
+}
+.board:not(.dense) .bandX {
+  box-shadow:
+    inset 1px 0 #1e82a76b,
+    inset -1px 0 #1e82a76b;
+}
+.board:not(.dense) .bandY {
+  box-shadow:
+    inset 0 1px #c5892388,
+    inset 0 -1px #c5892388;
+}
+.map .legend {
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 11px;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--guide) 38%, transparent);
+  padding: 7px 0;
+}
+.map .legend span {
+  padding: 0 16px;
+  justify-content: center;
+}
+.map .legend span + span {
+  border-left: 1px dashed var(--rule);
+}
+.map > .legend {
+  margin: 22px auto 1px;
+}
+.map .focusBar {
+  border: 0;
+  padding-top: 4px;
+}
+.solo .focusBar .legend {
+  margin: 0;
+  width: max-content;
+}
+.solo .map {
+  overflow: visible;
+}
+.solo .board:not(.big) {
+  overflow: visible;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.solo .board:not(.big) .matrix {
+  margin: 0;
+}
+.solo .board:not(.dense):not(.big) .col span {
+  transform: rotate(-61deg);
+}
+.solo .focusBar .readout {
+  padding: 0 6px;
+  min-height: 38px;
+  justify-content: center;
+}
+.solo .focusBar .row {
+  gap: 8px;
+}
+.board:not(.dense) .cell.selected:before {
+  inset: max(0px, calc((var(--unit) - 58px) / 2));
+}
+.board.dense .cell.selected:before {
+  inset: max(-1px, calc((var(--unit) - 54px) / 2));
+}
+@container site (max-width:1080px) {
+  .solo .focusBar .legend {
+    margin-inline: auto;
+    order: -1;
+  }
+  .solo .focusBar {
+    column-gap: 9px;
+    justify-content: center;
+  }
+  .map .legend span {
+    padding: 0 12px;
+  }
+  .solo .focusBar .readout {
+    justify-content: flex-start;
+  }
+}
+@container site (max-width:760px) {
+  .backing {
+    box-shadow: 3px 4px 0 var(--stroke);
+  }
+  .map .legend {
+    padding: 6px 0;
+    justify-content: space-evenly;
+    width: auto;
+    max-width: 100%;
+  }
+  .map .legend span {
+    padding: 0 10px;
+  }
+  .map.card > .legend {
+    margin-top: 15px;
+  }
+  .solo .focusBar {
+    padding-top: 0;
+    justify-content: space-between;
+    column-gap: 6px;
+  }
+  .solo .focusBar .legend {
+    width: 100%;
+    margin: 0;
+  }
+  .solo .focusBar .readout {
+    padding: 0;
+  }
+  .solo .focusBar .btn {
+    font-size: 13px;
+  }
+}
+@container site (max-width:360px) {
+  .map .legend span {
+    padding-inline: 7px;
+  }
+}
+@media (max-height: 530px) {
+  .solo .focusBar .legend {
+    display: none;
+  }
+  .solo .focusBar {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .halo {
+    display: none;
+  }
+}
+
+.solo .map {
+  z-index: 1;
+}
+.solo .board.big {
+  overscroll-behavior: contain;
+}
+
+/* 小屏把行列选择和判等结果留在盘下，解析按需打开。 */

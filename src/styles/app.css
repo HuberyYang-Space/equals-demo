@@ -1,0 +1,171 @@
+.explanation {
+  display: contents;
+}
+.detail .type,
+.detail .formula,
+.detail .step code,
+.how7 small,
+.flow7 code,
+.fact7 code,
+.def7,
+.summary,
+.concept7,
+.type,
+.insight,
+.pickValue code,
+.valBox code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  min-width: 0;
+}
+.detail .type {
+  display: block;
+}
+.detail .tag {
+  flex: none;
+}
+details.concept7 {
+  font-size: 13px;
+  color: var(--sub);
+  padding: 6px 10px;
+  margin: 10px 0 0;
+  border: 1px solid var(--fine);
+  border-radius: 10px;
+  background: var(--dim);
+}
+details.concept7 summary {
+  cursor: pointer;
+}
+.concept7 .spec7 {
+  margin-top: 8px;
+  color: var(--select);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog .caption {
+  touch-action: none;
+}
+[hidden] {
+  display: none !important;
+}
+.matrix-row {
+  display: contents;
+}
+.inline-editor {
+  min-width: 0;
+}
+.inlineForm .kind7 {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+}
+.inlineForm .foot7 {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.inlineForm .foot7 .btn {
+  min-height: 35px;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.inlineForm .preview7 {
+  min-height: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+.inlineForm .err7 {
+  margin-top: 6px;
+}
+.pair .operand .pickValue code,
+.pair7 .valBox code {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.preview7 .fact7 code {
+  overflow-wrap: anywhere;
+}
+.how7 {
+  flex-wrap: wrap;
+}
+.reason .how7 small {
+  max-width: 100%;
+}
+.axisPick code {
+  animation: ink 0.14s var(--ease);
+}
+.case-header,
+.filters {
+  display: contents;
+}
+.cases .set7 {
+  scroll-margin-top: 70px;
+}
+.share-panel .actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.share-panel .actions .btn {
+  flex: 1;
+  padding: 0 10px;
+  min-height: 44px;
+}
+.share-panel textarea {
+  min-height: 155px;
+  font: 14px/1.6 var(--mono);
+}
+.share-panel p {
+  margin-block: 12px;
+}
+.share-panel button.tool {
+  width: 44px;
+  height: 44px;
+}
+.warning button {
+  text-decoration: underline;
+}
+.update-notice {
+  position: fixed;
+  z-index: 91;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  bottom: max(80px, calc(66px + env(safe-area-inset-bottom)));
+  right: 16px;
+  max-width: calc(100% - 32px);
+}
+.update-notice:has(span) {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+  background: var(--paper);
+  padding: 12px;
+}
+.update-notice .btn {
+  min-height: 44px;
+}
+body:has([data-draft]) .update-notice {
+  display: none;
+}
+#snack {
+  pointer-events: none;
+  max-width: calc(100% - 24px);
+  width: max-content;
+}
+.new-version {
+  background: var(--gold);
+  color: var(--black);
+}
+@media (orientation: landscape) {
+  .scroller {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
