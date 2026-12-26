@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-my-blog
+  group: deploy-equals-demo
   cancel-in-progress: true
 
 jobs:
@@ -16,16 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/setup@v1
-        with:
-          version: 11.22.0
-          runtime: node@lts
-          cache: true
-          install: false
-
-      - run: pnpm install --frozen-lockfile
-
-      - run: pnpm build
+      - uses: ./.github/actions/verify
 
       - run: tar -czf dist.tar.gz -C dist/ .
 

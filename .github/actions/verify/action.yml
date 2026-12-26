@@ -1,0 +1,19 @@
+name: Verify
+description: 检查工程并对生产构建执行无头浏览器测试
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/setup@v1
+      with:
+        version: 11.22.0
+        runtime: node@26
+        cache: true
+        install: false
+    - shell: bash
+      run: pnpm install --frozen-lockfile
+    - shell: bash
+      run: pnpm verify
+    - shell: bash
+      run: pnpm exec playwright install --with-deps chromium
+    - shell: bash
+      run: pnpm test:e2e
