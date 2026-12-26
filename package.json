@@ -1,18 +1,18 @@
 {
-  "name": "vue3-dev-template",
+  "name": "equals-demo",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@11.22.0",
-  "description": "A `quick-start` Vue3 Template",
+  "description": "JavaScript 判等矩阵与类型转换可视化工具",
   "author": "Hubery Yang",
   "license": "MIT",
-  "homepage": "https://github.com/Hub-yang/my-vue-dev-template#readme",
+  "homepage": "https://jsequals.huberyyang.site/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Hub-yang/my-vue-dev-template.git"
+    "url": "git+https://github.com/HuberyYang-Space/equals-demo.git"
   },
   "bugs": {
-    "url": "https://github.com/Hub-yang/my-vue-dev-template/issues"
+    "url": "https://github.com/HuberyYang-Space/equals-demo/issues"
   },
   "scripts": {
     "dev": "vite --open",
@@ -20,13 +20,18 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "prepare": "husky",
     "commitlint": "commitlint --edit"
   },
   "dependencies": {
     "@vueuse/core": "^14.3.0",
     "gsap": "^3.15.0",
-    "vue": "^3.5.40"
+    "vue": "^3.5.40",
+    "vue-router": "5.7.7"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^9.2.0",
@@ -36,11 +41,15 @@
     "@iconify-json/carbon": "^1.2.24",
     "@iconify-json/ic": "^1.2.4",
     "@iconify-json/mdi": "^1.2.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.2.0",
     "@unocss/eslint-plugin": "^66.7.5",
     "@unocss/reset": "^66.7.5",
     "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/test-utils": "2.6.0",
     "eslint": "^10.8.0",
     "eslint-plugin-format": "^2.0.1",
+    "happy-dom": "21.0.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.2.0",
     "sharp": "0.35.6",
@@ -49,9 +58,12 @@
     "unplugin-auto-import": "^21.0.0",
     "unplugin-vue-components": "^32.1.0",
     "vite": "^8.1.5",
-    "vite-plugin-vue-devtools": "^8.2.1"
+    "vite-plugin-pwa": "2.0.0",
+    "vite-plugin-vue-devtools": "^8.2.1",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.4.4"
   },
   "lint-staged": {
-    "*": "eslint . --fix"
+    "*": "eslint --fix --no-warn-ignored"
   }
 }
